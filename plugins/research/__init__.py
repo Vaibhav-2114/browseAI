@@ -1,0 +1,2 @@
+"""Example research plugin."""
+

@@ -1,0 +1,8 @@
+{
+  "id": "research",
+  "name": "Research Workflow Plugin",
+  "module": "plugins.research.plugin",
+  "description": "Example plugin that exposes reusable research workflow metadata.",
+  "enabled": true
+}
+

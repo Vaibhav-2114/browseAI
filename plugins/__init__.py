@@ -1,0 +1,2 @@
+"""Plugin loading namespace."""
+
