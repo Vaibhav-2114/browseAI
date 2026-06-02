@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manus 1.6 Lite | Browser Profiles</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#d0ddff",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3c494c",
+                        "primary-container": "#22d3ee",
+                        "on-surface-variant": "#bbc9cd",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#263143",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-primary-container": "#005763",
+                        "on-tertiary": "#002e6a",
+                        "primary-fixed": "#a2eeff",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "secondary": "#bcc7de",
+                        "tertiary-container": "#a5c1ff",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-primary": "#006877",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "surface-container-highest": "#353534",
+                        "secondary-container": "#3e495d",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "primary": "#8aebff",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#d8e2ff",
+                        "surface-variant": "#353534",
+                        "surface-tint": "#2fd9f4",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001f25",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "on-primary": "#00363e",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "background": "#131313",
+                        "on-tertiary-container": "#004ba5",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#aeb9d0",
+                        "outline": "#859397",
+                        "surface-bright": "#3a3939",
+                        "on-secondary-fixed": "#111c2d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "workspace-min": "400px",
+                        "chat-width": "600px",
+                        "sidebar-width": "240px",
+                        "gutter": "1px",
+                        "padding-item": "12px",
+                        "padding-page": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-xs": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-xs": ["10px", {"lineHeight": "12px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
+        .glow-cyan {
+            box-shadow: 0 0 15px -3px rgba(34, 211, 238, 0.2);
+        }
+    </style>
+</head>
+<body class="flex h-screen w-full font-body-md text-body-md">
+<!-- Left Navigation Panel -->
+<nav class="fixed left-0 top-0 h-full flex flex-col py-4 w-[sidebar-width] border-r border-outline-variant bg-surface">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Manus 1.6 Lite</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Autonomous Agent</div>
+</div>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">edit_square</span>
+<span>New task</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Agent</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">search</span>
+<span>Search</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">extension</span>
+<span>Plugins</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">schedule</span>
+<span>Scheduled</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">book</span>
+<span>Library</span>
+</div>
+<div class="mt-8 px-6 mb-2">
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Projects</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>New project</span>
+</div>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">grid_view</span>
+<span>Account</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">phonelink</span>
+<span>Desktop</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area (Two Columns) -->
+<main class="ml-[sidebar-width] flex flex-1 h-full bg-[#0A0A0A]">
+<!-- Center Pane: Profiles List -->
+<div class="w-[chat-width] flex flex-col border-r border-[#262626] bg-[#121212]">
+<header class="h-16 flex items-center justify-between px-padding-page border-b border-[#262626]">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-md text-headline-md font-semibold text-on-surface">Browser Profiles</h1>
+</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">refresh</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">add_circle</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
+<!-- Section: Local Profiles -->
+<div>
+<div class="flex items-center justify-between mb-3 px-1">
+<span class="font-label-md text-label-md text-outline uppercase">Local Profiles</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-xs text-label-xs">3 ISOLATED</span>
+</div>
+<div class="space-y-2">
+<!-- Active Profile -->
+<div class="p-3 rounded-lg bg-[#1C1C1C] border border-primary/30 glow-cyan cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="font-body-md font-medium">Research_Session_A</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-sm">check_circle</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span>Chrome 122.0</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span>2.4 GB</span>
+</div>
+</div>
+<!-- Inactive Profile -->
+<div class="p-3 rounded-lg bg-[#121212] border border-outline-variant hover:bg-[#1C1C1C] cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">database</span>
+<span class="font-body-md font-medium text-on-surface-variant">Default_Workspace</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span>Chrome 121.8</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span>156 MB</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-[#121212] border border-outline-variant hover:bg-[#1C1C1C] cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">history</span>
+<span class="font-body-md font-medium text-on-surface-variant">Temporary_Dev_Scan</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span>Chromium 123.1</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span>82 MB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: System Chrome -->
+<div>
+<div class="flex items-center justify-between mb-3 px-1">
+<span class="font-label-md text-label-md text-outline uppercase">System Chrome Profiles</span>
+<span class="px-2 py-0.5 rounded bg-outline-variant/30 text-outline font-label-xs text-label-xs">DETECTED</span>
+</div>
+<div class="space-y-2">
+<div class="p-3 rounded-lg bg-[#121212] border border-outline-variant hover:bg-[#1C1C1C] cursor-pointer transition-all flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">person</span>
+</div>
+<div>
+<div class="font-body-md font-medium text-on-surface-variant">Personal (Google Chrome)</div>
+<div class="text-on-surface-variant font-label-md text-label-md">/Users/manus/Library/Chrome/Default</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</div>
+<div class="p-3 rounded-lg bg-[#121212] border border-outline-variant hover:bg-[#1C1C1C] cursor-pointer transition-all flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">work</span>
+</div>
+<div>
+<div class="font-body-md font-medium text-on-surface-variant">Work Profile (Managed)</div>
+<div class="text-on-surface-variant font-label-md text-label-md">/Users/manus/Library/Chrome/Profile 2</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane: Details & Stats -->
+<div class="flex-1 flex flex-col bg-[#0A0A0A]">
+<header class="h-16 flex items-center justify-between px-padding-page border-b border-[#262626]">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-md text-label-md font-medium">Research_Session_A (Active)</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant text-label-md font-label-md hover:bg-surface-container-high transition-colors">Export Data</button>
+<button class="px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold">Launch Browser</button>
+</div>
+</header>
+<div class="flex-1 p-8 overflow-y-auto custom-scrollbar">
+<!-- Profile Header -->
+<div class="mb-10">
+<h2 class="font-headline-lg text-headline-lg mb-2">Research_Session_A</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">fingerprint</span>
+<span>ID: manus_p_8921_ax3</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span>Created Jan 12, 2024</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-3 gap-4 mb-10">
+<div class="glass p-5 rounded-xl">
+<div class="text-outline font-label-xs text-label-xs uppercase mb-3">Disk Usage</div>
+<div class="text-3xl font-headline-md text-primary mb-1">2.44 GB</div>
+<div class="w-full bg-[#1C1C1C] h-1 rounded-full mt-4">
+<div class="bg-primary h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="glass p-5 rounded-xl">
+<div class="text-outline font-label-xs text-label-xs uppercase mb-3">Cookies Storage</div>
+<div class="text-3xl font-headline-md text-on-surface mb-1">1,240</div>
+<div class="text-on-surface-variant font-label-md text-label-md">Active session cookies</div>
+</div>
+<div class="glass p-5 rounded-xl">
+<div class="text-outline font-label-xs text-label-xs uppercase mb-3">Extensions</div>
+<div class="text-3xl font-headline-md text-on-surface mb-1">4</div>
+<div class="text-on-surface-variant font-label-md text-label-md">Sandboxed instances</div>
+</div>
+</div>
+<!-- Workspace Visualizer -->
+<div class="glass rounded-xl overflow-hidden mb-10">
+<div class="px-5 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between">
+<span class="font-label-md text-label-md font-medium">Session Fingerprint Visualization</span>
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-red-400/50"></span>
+<span class="w-2 h-2 rounded-full bg-yellow-400/50"></span>
+<span class="w-2 h-2 rounded-full bg-green-400/50"></span>
+</div>
+</div>
+<div class="h-48 relative flex items-center justify-center bg-[#0e0e0e]">
+<!-- Artistic Data visualization -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #22d3ee 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="flex gap-1 items-end h-24">
+<div class="w-6 bg-primary/40 h-[40%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/60 h-[60%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/30 h-[20%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/80 h-[90%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/50 h-[50%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/70 h-[75%] rounded-t-sm"></div>
+<div class="w-6 bg-primary/40 h-[35%] rounded-t-sm"></div>
+<div class="w-6 bg-primary h-[100%] rounded-t-sm"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="px-4 py-2 bg-black/60 backdrop-blur border border-primary/20 rounded-lg">
+<span class="font-label-md text-primary font-mono">LAT: 37.7749 | LON: -122.4194</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Configuration -->
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-widest px-1">Technical Stack</h3>
+<div class="border border-[#262626] rounded-xl overflow-hidden">
+<div class="grid grid-cols-2 border-b border-[#262626]">
+<div class="p-4 border-r border-[#262626] text-on-surface-variant font-label-md">User Agent</div>
+<div class="p-4 font-body-sm text-on-surface">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/122.0.0.0 Safari/537.36</div>
+</div>
+<div class="grid grid-cols-2 border-b border-[#262626]">
+<div class="p-4 border-r border-[#262626] text-on-surface-variant font-label-md">Canvas Fingerprint</div>
+<div class="p-4 font-body-sm text-on-surface">Isolated (RNG Offset Enabled)</div>
+</div>
+<div class="grid grid-cols-2 border-b border-[#262626]">
+<div class="p-4 border-r border-[#262626] text-on-surface-variant font-label-md">WebRTC Policy</div>
+<div class="p-4 font-body-sm text-on-surface">Disable non-proxied UDP</div>
+</div>
+<div class="grid grid-cols-2">
+<div class="p-4 border-r border-[#262626] text-on-surface-variant font-label-md">Proxy Protocol</div>
+<div class="p-4 font-body-sm text-on-surface flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                SOCKS5 (Authenticated)
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Quick Actions -->
+<div class="fixed bottom-6 right-6 flex flex-col gap-3">
+<div class="glass p-2 rounded-full flex flex-col gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/20 text-primary hover:bg-primary hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+<script>
+        // Micro-interactions for profile selection
+        document.querySelectorAll('.cursor-pointer').forEach(el => {
+            el.addEventListener('click', function() {
+                if(this.classList.contains('group')) {
+                    // Logic to swap active state would go here
+                    console.log('Profile selected');
+                }
+            });
+        });
+
+        // Atmospheric parallax effect on visualization background
+        window.addEventListener('mousemove', (e) => {
+            const vis = document.querySelector('.relative.flex.items-center.justify-center.bg-[#0e0e0e]');
+            if (vis) {
+                const moveX = (e.clientX - window.innerWidth / 2) / 50;
+                const moveY = (e.clientY - window.innerHeight / 2) / 50;
+                vis.querySelector('.absolute.inset-0.opacity-20').style.backgroundPosition = `${moveX}px ${moveY}px`;
+            }
+        });
+    </script>
+</body></html>

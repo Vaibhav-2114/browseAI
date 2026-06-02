@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manus 1.6 Lite | Credentials Vault</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#d0ddff",
+                    "on-primary-fixed-variant": "#004e5a",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#262626",
+                    "primary-container": "#22d3ee",
+                    "on-surface-variant": "#bbc9cd",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary": "#263143",
+                    "on-tertiary-fixed": "#001a42",
+                    "on-primary-container": "#005763",
+                    "on-tertiary": "#002e6a",
+                    "primary-fixed": "#a2eeff",
+                    "surface": "#0A0A0A",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container": "#121212",
+                    "secondary": "#bcc7de",
+                    "tertiary-container": "#a5c1ff",
+                    "on-surface": "#e5e2e1",
+                    "secondary-fixed": "#d8e3fb",
+                    "inverse-primary": "#006877",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-dim": "#0A0A0A",
+                    "surface-container-highest": "#1C1C1C",
+                    "secondary-container": "#3e495d",
+                    "on-tertiary-fixed-variant": "#004395",
+                    "primary": "#22D3EE",
+                    "on-background": "#e5e2e1",
+                    "tertiary-fixed": "#d8e2ff",
+                    "surface-variant": "#121212",
+                    "surface-tint": "#2fd9f4",
+                    "on-error": "#690005",
+                    "surface-container-high": "#181818",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed": "#001f25",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "primary-fixed-dim": "#2fd9f4",
+                    "on-primary": "#00363e",
+                    "tertiary-fixed-dim": "#adc6ff",
+                    "background": "#0A0A0A",
+                    "on-tertiary-container": "#004ba5",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#aeb9d0",
+                    "outline": "#3c494c",
+                    "surface-bright": "#1A1A1A",
+                    "on-secondary-fixed": "#111c2d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "2px",
+                    "lg": "4px",
+                    "xl": "8px",
+                    "full": "12px"
+            },
+            "spacing": {
+                    "workspace-min": "400px",
+                    "chat-width": "600px",
+                    "sidebar-width": "240px",
+                    "gutter": "1px",
+                    "padding-item": "12px",
+                    "padding-page": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-xs": ["Geist"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-xs": ["10px", {"lineHeight": "12px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 2px;
+        }
+        .three-pane-layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) var(--chat-width) 1fr;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<div class="three-pane-layout">
+<!-- PANE 1: Navigation Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-4 w-[240px] border-r border-outline-variant bg-surface">
+<!-- Brand Section -->
+<div class="px-6 mb-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">cloud_lock</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface leading-tight">Manus 1.6 Lite</h1>
+<p class="text-on-surface-variant font-label-xs text-label-xs uppercase tracking-widest">Autonomous Agent</p>
+</div>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="font-body-md">New task</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md">Agent</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-md">Search</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl mx-2 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">key</span>
+<span class="font-body-md font-semibold">Vault</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-body-md">Plugins</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-body-md">Scheduled</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="font-body-md">Library</span>
+</a>
+</nav>
+<!-- Bottom Section -->
+<div class="mt-auto flex flex-col gap-1 px-2">
+<div class="px-4 py-2">
+<button class="w-full bg-surface-container-highest border border-outline-variant hover:border-primary/50 text-on-surface text-body-sm py-2 rounded-xl flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New project
+                    </button>
+</div>
+<div class="border-t border-outline-variant my-2 mx-4"></div>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Account</span>
+</a>
+</div>
+</aside>
+<!-- Spacer for fixed sidebar -->
+<div class="w-[240px]"></div>
+<!-- PANE 2: Credentials Search & List -->
+<main class="border-r border-outline-variant bg-surface flex flex-col overflow-hidden">
+<!-- Top App Bar Content -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-outline-variant sticky top-0 bg-surface/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Credentials Vault</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary font-label-md text-label-md flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Status: Secure
+                    </span>
+</div>
+</header>
+<!-- Search and Filter -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-4 py-2.5 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Filter credentials..." type="text"/>
+</div>
+</div>
+<!-- Dense List of Cards -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-2">
+<!-- Credential Card: Active -->
+<div class="bg-surface-container-highest border border-primary/40 p-4 rounded-xl cursor-pointer hover:border-primary transition-all relative group">
+<div class="absolute right-3 top-3 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(34,211,238,0.5)]"></div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">GitHub Work</h3>
+<p class="text-on-surface-variant text-label-md truncate">github.com/manus-agent</p>
+<div class="mt-3 flex gap-2">
+<span class="bg-surface text-primary border border-outline-variant px-2 py-0.5 rounded text-[10px] font-bold tracking-tighter uppercase">TOTP Active</span>
+<span class="bg-surface text-on-surface-variant border border-outline-variant px-2 py-0.5 rounded text-[10px] font-bold tracking-tighter uppercase">SSO Linked</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Credential Card -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">cloud</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">AWS Console</h3>
+<p class="text-on-surface-variant text-label-md truncate">iam-user: infra-prod-01</p>
+<div class="mt-3 flex gap-2">
+<span class="bg-surface text-error border border-outline-variant px-2 py-0.5 rounded text-[10px] font-bold tracking-tighter uppercase">Rotation Required</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Credential Card -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">database</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">MongoDB Atlas</h3>
+<p class="text-on-surface-variant text-label-md truncate">cluster-main-readonly</p>
+<div class="mt-3 flex gap-2">
+<span class="bg-surface text-primary border border-outline-variant px-2 py-0.5 rounded text-[10px] font-bold tracking-tighter uppercase">API Key</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Credential Card -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">monitoring</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">Datadog API</h3>
+<p class="text-on-surface-variant text-label-md truncate">metrics-collector-key</p>
+</div>
+</div>
+</div>
+<!-- Credential Card -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">alternate_email</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">SendGrid SMTP</h3>
+<p class="text-on-surface-variant text-label-md truncate">notifications@manus.ai</p>
+</div>
+</div>
+</div>
+<!-- Credential Card -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">Stripe Dashboard</h3>
+<p class="text-on-surface-variant text-label-md truncate">finance-readonly-access</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- PANE 3: Workspace Detail View -->
+<section class="bg-surface-container-lowest flex flex-col relative">
+<!-- Workspace Header -->
+<div class="h-16 flex items-center justify-between px-6 border-b border-outline-variant bg-surface-dim">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">shield_lock</span>
+<h3 class="font-headline-md text-body-md font-bold">Credential Details</h3>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined hover:text-primary transition-colors">history</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors">edit</button>
+<button class="material-symbols-outlined text-error hover:opacity-80 transition-colors">delete</button>
+<div class="w-px h-6 bg-outline-variant mx-1"></div>
+<button class="material-symbols-outlined hover:text-primary transition-colors">close</button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="flex-1 p-8 overflow-y-auto custom-scrollbar">
+<div class="max-w-3xl mx-auto space-y-8">
+<!-- Hero Info -->
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-xl bg-surface border border-outline-variant flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-4xl text-primary">terminal</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">GitHub Work</h1>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-xs font-bold uppercase tracking-widest border border-primary/20">Production</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Primary developer account for autonomous orchestration and deployment flows.</p>
+</div>
+</div>
+<!-- Credential Fields -->
+<div class="space-y-4">
+<div class="glass-panel p-4 rounded-lg flex flex-col gap-2">
+<label class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Username / Email</label>
+<div class="flex items-center justify-between group">
+<span class="font-body-md text-on-surface">manus-agent@github.com</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all">content_copy</button>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex flex-col gap-2">
+<label class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Password</label>
+<div class="flex items-center justify-between group">
+<span class="font-body-md text-on-surface tracking-[0.3em]">••••••••••••••••</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">visibility</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">content_copy</button>
+</div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-lg border-primary/20 bg-primary/5">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">timer</span>
+<label class="text-primary font-label-md text-label-md uppercase tracking-wider font-bold">TOTP Verification</label>
+</div>
+<span class="text-on-surface-variant text-label-xs font-mono">EXPIRES IN 24s</span>
+</div>
+<div class="flex items-center justify-center gap-4">
+<div class="text-4xl font-headline-lg tracking-[0.2em] font-bold text-on-surface">
+                                    482 <span class="text-primary/50">915</span>
+</div>
+<button class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">content_copy</span>
+</button>
+</div>
+<div class="mt-4 w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-1000 w-[80%]" id="totp-timer"></div>
+</div>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="border border-outline-variant p-4 rounded-lg">
+<h4 class="text-on-surface-variant font-label-md text-label-md uppercase mb-2">Last Accessed</h4>
+<p class="font-body-md">2 minutes ago by <span class="text-primary">Core Agent</span></p>
+</div>
+<div class="border border-outline-variant p-4 rounded-lg">
+<h4 class="text-on-surface-variant font-label-md text-label-md uppercase mb-2">Usage Count</h4>
+<p class="font-body-md">48 operations today</p>
+</div>
+</div>
+<!-- Usage Log -->
+<div class="space-y-4">
+<h3 class="font-headline-md text-body-md font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">receipt_long</span>
+                            Audit Trail
+                        </h3>
+<div class="space-y-2">
+<div class="bg-surface p-3 border border-outline-variant rounded flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-body-sm">Injected to Browser Instance #921</span>
+</div>
+<span class="text-on-surface-variant text-[11px] font-mono">14:22:10</span>
+</div>
+<div class="bg-surface p-3 border border-outline-variant rounded flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-body-sm">TOTP code generated for login flow</span>
+</div>
+<span class="text-on-surface-variant text-[11px] font-mono">14:21:45</span>
+</div>
+<div class="bg-surface p-3 border border-outline-variant rounded flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-on-surface-variant">Credentials fetched from vault</span>
+</div>
+<span class="text-on-surface-variant text-[11px] font-mono">13:05:12</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual FAB (Only for Vault) -->
+<button class="absolute bottom-8 right-8 w-14 h-14 rounded-full bg-primary text-on-primary-container shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-20">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- Bottom Player/Status Bar (Manus Style) -->
+<div class="h-16 border-t border-outline-variant bg-surface flex items-center px-6 justify-between">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant">skip_previous</button>
+<button class="material-symbols-outlined text-on-surface-variant">play_arrow</button>
+<div class="w-48 h-1 bg-outline-variant/30 rounded-full relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-primary w-[65%]"></div>
+</div>
+<span class="text-on-surface-variant text-label-xs font-mono uppercase">Live Sync</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-error-container/20 text-error rounded border border-error/20">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-label-xs font-bold uppercase tracking-tighter">Manus Offline</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none opacity-20">
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[200px] -translate-y-1/2 translate-x-1/2"></div>
+</div>
+<script>
+        // Simple TOTP Animation simulation
+        const timerBar = document.getElementById('totp-timer');
+        let width = 80;
+        setInterval(() => {
+            width -= 0.5;
+            if (width < 0) width = 100;
+            timerBar.style.width = width + '%';
+        }, 1000);
+
+        // Hover interactions for list items
+        document.querySelectorAll('.bg-surface-container').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('scale-[1.01]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manus 1.6 Lite | Memory Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Load Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary": "#d0ddff",
+                "on-primary-fixed-variant": "#004e5a",
+                "on-error-container": "#ffdad6",
+                "outline-variant": "#3c494c",
+                "primary-container": "#22d3ee",
+                "on-surface-variant": "#bbc9cd",
+                "surface-container-low": "#1c1b1b",
+                "on-secondary": "#263143",
+                "on-tertiary-fixed": "#001a42",
+                "on-primary-container": "#005763",
+                "on-tertiary": "#002e6a",
+                "primary-fixed": "#a2eeff",
+                "surface": "#131313",
+                "on-secondary-fixed-variant": "#3c475a",
+                "inverse-surface": "#e5e2e1",
+                "surface-container": "#201f1f",
+                "secondary": "#bcc7de",
+                "tertiary-container": "#a5c1ff",
+                "on-surface": "#e5e2e1",
+                "secondary-fixed": "#d8e3fb",
+                "inverse-primary": "#006877",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-dim": "#131313",
+                "surface-container-highest": "#353534",
+                "secondary-container": "#3e495d",
+                "on-tertiary-fixed-variant": "#004395",
+                "primary": "#8aebff",
+                "on-background": "#e5e2e1",
+                "tertiary-fixed": "#d8e2ff",
+                "surface-variant": "#353534",
+                "surface-tint": "#2fd9f4",
+                "on-error": "#690005",
+                "surface-container-high": "#2a2a2a",
+                "inverse-on-surface": "#313030",
+                "on-primary-fixed": "#001f25",
+                "secondary-fixed-dim": "#bcc7de",
+                "primary-fixed-dim": "#2fd9f4",
+                "on-primary": "#00363e",
+                "tertiary-fixed-dim": "#adc6ff",
+                "background": "#131313",
+                "on-tertiary-container": "#004ba5",
+                "error": "#ffb4ab",
+                "error-container": "#93000a",
+                "on-secondary-container": "#aeb9d0",
+                "outline": "#859397",
+                "surface-bright": "#3a3939",
+                "on-secondary-fixed": "#111c2d"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "workspace-min": "400px",
+                "chat-width": "600px",
+                "sidebar-width": "240px",
+                "gutter": "1px",
+                "padding-item": "12px",
+                "padding-page": "16px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "label-md": ["Geist"],
+                "headline-lg": ["Hanken Grotesk"],
+                "body-md": ["Inter"],
+                "headline-md": ["Hanken Grotesk"],
+                "label-xs": ["Geist"]
+            },
+            "fontSize": {
+                "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "label-xs": ["10px", {"lineHeight": "12px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+        .node-active {
+            background: #1C1C1C;
+            border-left: 2px solid #22D3EE;
+        }
+        .monolithic-border {
+            border-color: #262626;
+        }
+    </style>
+</head>
+<body class="h-screen w-full flex">
+<!-- Left Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-4 w-[sidebar-width] bg-surface border-r monolithic-border z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Manus 1.6 Lite</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-widest">Autonomous Agent</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="font-body-md text-body-md">New task</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md">Agent</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-md text-body-md">Search</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-body-md text-body-md">Plugins</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-body-md text-body-md">Scheduled</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">book</span>
+<span class="font-body-md text-body-md">Library</span>
+</div>
+</nav>
+<div class="mt-auto px-4 py-4 space-y-4">
+<div class="bg-surface-container-high rounded-xl p-3 border monolithic-border">
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-2">MEMORY CAPACITY</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-primary w-[72%] h-full"></div>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface mt-2">14.2 GB / 20 GB used</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-md text-body-md">Account</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[sidebar-width] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 right-0 z-30 flex justify-between px-padding-page h-16 w-full items-center bg-surface-dim/80 backdrop-blur-md border-b monolithic-border">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">Memory Explorer</span>
+<div class="flex gap-4 ml-6">
+<span class="font-label-md text-label-md text-primary font-bold">Status: Connected</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Pulse: Stable</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">auto_awesome</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">share</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">description</span></button>
+<div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded-lg font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New project
+                </button>
+</div>
+</header>
+<!-- Main Workspace: Three-Pane Model -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Center Column: Communication/Log (Memory Nodes) -->
+<section class="w-[chat-width] flex flex-col border-r monolithic-border bg-surface-container-lowest">
+<!-- Search Section -->
+<div class="p-4 border-b monolithic-border">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-10 pr-4 text-on-surface font-body-md focus:border-primary outline-none transition-all" placeholder="Search across memory clusters..." type="text"/>
+</div>
+<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
+<span class="px-3 py-1 bg-surface-container-high text-primary border border-primary/20 rounded-full text-label-xs uppercase">Task Result</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-full text-label-xs uppercase">User Intent</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-full text-label-xs uppercase">System Log</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-full text-label-xs uppercase">Context Blob</span>
+</div>
+</div>
+<!-- Memory Node List -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
+<!-- Node Item 1 (Selected) -->
+<div class="node-active p-4 rounded-lg cursor-pointer transition-all hover:bg-surface-container-high">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary font-label-xs uppercase tracking-tighter bg-primary/10 px-2 py-0.5 rounded">Task Result</span>
+<span class="text-on-surface-variant text-[11px] font-label-md">2m ago</span>
+</div>
+<h3 class="font-body-md text-on-surface font-semibold mb-1">Module 1.1.7: Quiz Progress</h3>
+<p class="text-on-surface-variant font-body-sm line-clamp-2">System successfully validated response for OSPF features. Confidence threshold: 0.98. Routing table persistence verified...</p>
+<div class="flex items-center gap-3 mt-3">
+<div class="flex -space-x-2">
+<div class="w-5 h-5 rounded-full border border-surface bg-blue-500 flex items-center justify-center"><span class="material-symbols-outlined text-[10px] text-white">dns</span></div>
+<div class="w-5 h-5 rounded-full border border-surface bg-cyan-500 flex items-center justify-center"><span class="material-symbols-outlined text-[10px] text-white">api</span></div>
+</div>
+<span class="text-[10px] text-primary">Score: 0.94</span>
+</div>
+</div>
+<!-- Node Item 2 -->
+<div class="p-4 rounded-lg cursor-pointer transition-all border border-transparent hover:border-outline-variant hover:bg-surface-container">
+<div class="flex justify-between items-start mb-2">
+<span class="text-secondary font-label-xs uppercase tracking-tighter bg-secondary/10 px-2 py-0.5 rounded">User Intent</span>
+<span class="text-on-surface-variant text-[11px] font-label-md">14m ago</span>
+</div>
+<h3 class="font-body-md text-on-surface font-semibold mb-1">Navigate to Cisco Ideathon</h3>
+<p class="text-on-surface-variant font-body-sm line-clamp-2">User requested direct navigation to CCNA Module 1. Explicit intent to complete sections 1.1.5 through 1.1.7.</p>
+<div class="flex items-center gap-3 mt-3">
+<span class="text-[10px] text-on-surface-variant">Score: 1.00</span>
+</div>
+</div>
+<!-- Node Item 3 -->
+<div class="p-4 rounded-lg cursor-pointer transition-all border border-transparent hover:border-outline-variant hover:bg-surface-container">
+<div class="flex justify-between items-start mb-2">
+<span class="text-on-surface-variant font-label-xs uppercase tracking-tighter bg-surface-container-highest px-2 py-0.5 rounded">System Log</span>
+<span class="text-on-surface-variant text-[11px] font-label-md">1h ago</span>
+</div>
+<h3 class="font-body-md text-on-surface font-semibold mb-1">Dijkstra Algorithm Calc</h3>
+<p class="text-on-surface-variant font-body-sm line-clamp-2">Recursive calculation of SPF tree based on link-state advertisements. 24 vertices processed in 12ms.</p>
+<div class="flex items-center gap-3 mt-3">
+<span class="text-[10px] text-on-surface-variant">Score: 0.82</span>
+</div>
+</div>
+<!-- Node Item 4 -->
+<div class="p-4 rounded-lg cursor-pointer transition-all border border-transparent hover:border-outline-variant hover:bg-surface-container">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary font-label-xs uppercase tracking-tighter bg-primary/10 px-2 py-0.5 rounded">Task Result</span>
+<span class="text-on-surface-variant text-[11px] font-label-md">2h ago</span>
+</div>
+<h3 class="font-body-md text-on-surface font-semibold mb-1">Browser Element Hook</h3>
+<p class="text-on-surface-variant font-body-sm line-clamp-2">Successfully identified 'Submit Answer' button on Cisco Netacad via shadow DOM inspection.</p>
+<div class="flex items-center gap-3 mt-3">
+<span class="text-[10px] text-on-surface-variant">Score: 0.99</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Workspace (Selected Memory Details) -->
+<section class="flex-1 bg-surface-dim flex flex-col relative">
+<!-- Data Visualization Header -->
+<div class="p-6 border-b monolithic-border flex justify-between items-center">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Node Detail: 0x7F2B9C</h2>
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Temporal Hash: ffa0...291d | Origin: Browser Agent 1.6</p>
+</div>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="font-label-xs text-on-surface-variant uppercase">Relevance</p>
+<p class="font-headline-md text-primary font-bold">94.2%</p>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant"></div>
+<div class="text-right">
+<p class="font-label-xs text-on-surface-variant uppercase">Tokens</p>
+<p class="font-headline-md text-on-surface font-bold">1,240</p>
+</div>
+</div>
+</div>
+<!-- Code Block Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-high border-b monolithic-border">
+<span class="font-label-md text-on-surface-variant">memory_schema_v2.json</span>
+<button class="flex items-center gap-2 text-primary font-label-md hover:opacity-80">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                Copy JSON
+                            </button>
+</div>
+<div class="p-6 font-mono text-[13px] leading-relaxed text-on-surface-variant bg-[#0E0E0E]">
+<p class="text-primary">{</p>
+<p class="pl-4">"<span class="text-secondary">node_id</span>": "<span class="text-on-surface">0x7F2B9C</span>",</p>
+<p class="pl-4">"<span class="text-secondary">timestamp</span>": "<span class="text-on-surface">2023-10-27T14:22:01.000Z</span>",</p>
+<p class="pl-4">"<span class="text-secondary">type</span>": "<span class="text-on-surface">TASK_RESULT</span>",</p>
+<p class="pl-4">"<span class="text-secondary">payload</span>": {</p>
+<p class="pl-8">"<span class="text-secondary">action</span>": "<span class="text-on-surface">SUBMIT_QUIZ</span>",</p>
+<p class="pl-8">"<span class="text-secondary">context</span>": "<span class="text-on-surface">Cisco CCNA Module 1.1.7</span>",</p>
+<p class="pl-8">"<span class="text-secondary">results</span>": [</p>
+<p class="pl-12">{ "<span class="text-secondary">q1</span>": "<span class="text-on-surface">correct</span>", "<span class="text-secondary">latency</span>": 420 },</p>
+<p class="pl-12">{ "<span class="text-secondary">q2</span>": "<span class="text-on-surface">correct</span>", "<span class="text-secondary">latency</span>": 310 },</p>
+<p class="pl-12">{ "<span class="text-secondary">q3</span>": "<span class="text-on-surface">correct</span>", "<span class="text-secondary">latency</span>": 890 }</p>
+<p class="pl-8">],</p>
+<p class="pl-8">"<span class="text-secondary">state_delta</span>": {</p>
+<p class="pl-12">"<span class="text-secondary">progress</span>": 0.85,</p>
+<p class="pl-12">"<span class="text-secondary">credits_remaining</span>": 0</p>
+<p class="pl-8">}</p>
+<p class="pl-4">},</p>
+<p class="pl-4">"<span class="text-secondary">relevance_vectors</span>": [0.94, 0.88, 0.72, 1.00]</p>
+<p class="text-primary">}</p>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-low">
+<h4 class="font-label-xs text-on-surface-variant uppercase mb-2">Linked Entities</h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded text-body-sm border border-outline-variant">OSPF_Protocol</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-body-sm border border-outline-variant">Netacad_LMS</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-body-sm border border-outline-variant">Routing_Logic</span>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-low">
+<h4 class="font-label-xs text-on-surface-variant uppercase mb-2">Confidence Heatmap</h4>
+<div class="flex gap-1 h-8 items-end">
+<div class="w-full bg-primary h-[90%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[100%] rounded-t-sm opacity-50"></div>
+<div class="w-full bg-primary h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[85%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[60%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Bottom Actions (Glass) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 glass-panel rounded-full shadow-2xl">
+<button class="flex items-center gap-2 px-4 py-2 hover:bg-white/10 rounded-full transition-all text-on-surface">
+<span class="material-symbols-outlined">restart_alt</span>
+<span class="font-label-md">Replay Node</span>
+</button>
+<div class="w-[1px] h-6 bg-white/20"></div>
+<button class="flex items-center gap-2 px-4 py-2 hover:bg-white/10 rounded-full transition-all text-on-surface">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="font-label-md">Evict Memory</span>
+</button>
+<div class="w-[1px] h-6 bg-white/20"></div>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-full font-label-md hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        Synthesize Insights
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Visual Polish: Subtle Atmospheric Light -->
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[150px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-[sidebar-width] w-[300px] h-[300px] bg-secondary/5 blur-[100px] pointer-events-none -z-10"></div>
+<script>
+        // Micro-interaction for node selection
+        document.querySelectorAll('.p-4.rounded-lg.cursor-pointer').forEach(node => {
+            node.addEventListener('click', function() {
+                document.querySelectorAll('.p-4.rounded-lg.cursor-pointer').forEach(n => {
+                    n.classList.remove('node-active');
+                    n.classList.remove('bg-surface-container-high');
+                });
+                this.classList.add('node-active');
+                this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

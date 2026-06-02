@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manus 1.6 Lite | Control Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#d0ddff",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3c494c",
+                        "primary-container": "#22d3ee",
+                        "on-surface-variant": "#bbc9cd",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#263143",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-primary-container": "#005763",
+                        "on-tertiary": "#002e6a",
+                        "primary-fixed": "#a2eeff",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "secondary": "#bcc7de",
+                        "tertiary-container": "#a5c1ff",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-primary": "#006877",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "surface-container-highest": "#353534",
+                        "secondary-container": "#3e495d",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "primary": "#8aebff",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#d8e2ff",
+                        "surface-variant": "#353534",
+                        "surface-tint": "#2fd9f4",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001f25",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "on-primary": "#00363e",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "background": "#0A0A0A",
+                        "on-tertiary-container": "#004ba5",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#aeb9d0",
+                        "outline": "#859397",
+                        "surface-bright": "#3a3939",
+                        "on-secondary-fixed": "#111c2d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "workspace-min": "400px",
+                        "chat-width": "600px",
+                        "sidebar-width": "240px",
+                        "gutter": "1px",
+                        "padding-item": "12px",
+                        "padding-page": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-xs": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-xs": ["10px", {"lineHeight": "12px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0A; color: #e5e2e1; overflow: hidden; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 10px; }
+        .agent-line { border-left: 1px solid #3c494c; padding-left: 16px; margin-left: 8px; }
+        .browser-mockup { height: calc(100vh - 240px); }
+    </style>
+</head>
+<body class="flex h-screen font-body-md text-body-md">
+<!-- SideNavBar Component (Left Pane) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-4 w-[sidebar-width] border-r border-outline-variant bg-surface overflow-y-auto">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface leading-tight">Manus 1.6 Lite</h1>
+<p class="text-label-xs font-label-xs text-primary uppercase tracking-widest">Autonomous Agent</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- New Task Active State -->
+<div class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl mx-2 cursor-pointer active:scale-95 transition-all">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="font-body-md text-body-md">New task</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md">Agent</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-md text-body-md">Search</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-body-md text-body-md">Plugins</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-body-md text-body-md">Scheduled</span>
+<span class="ml-auto text-primary text-[10px] font-bold bg-primary/10 px-1.5 py-0.5 rounded">NEW</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">book</span>
+<span class="font-body-md text-body-md">Library</span>
+</div>
+</nav>
+<div class="px-6 py-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-xs text-outline font-bold uppercase tracking-tighter">Projects</span>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer hover:text-primary">add</span>
+</div>
+<button class="w-full flex items-center gap-2 px-3 py-2 border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+                New project
+            </button>
+</div>
+<div class="mt-auto px-2 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-md text-body-md">Account</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">phonelink</span>
+<span class="font-body-md text-body-md">Desktop</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-[sidebar-width] flex flex-1 overflow-hidden h-screen">
+<!-- Center Column: Communication/Log -->
+<section class="w-[chat-width] flex flex-col border-r border-outline-variant bg-surface-dim relative">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center px-6 h-16 border-b border-outline-variant bg-surface-dim/80 backdrop-blur-md">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Manus 1.6 Lite</h2>
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer">expand_more</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-label-md font-label-md text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Status: Connected
+                    </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant hover:text-primary transition-all cursor-pointer">auto_awesome</span>
+<span class="material-symbols-outlined text-outline-variant hover:text-primary transition-all cursor-pointer">share</span>
+<span class="material-symbols-outlined text-outline-variant hover:text-primary transition-all cursor-pointer">more_horiz</span>
+</div>
+</div>
+</header>
+<!-- Execution Log Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+<!-- Log Entry: Navigation -->
+<div class="space-y-4">
+<div class="flex items-center gap-3 bg-surface-container p-3 rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px]">explore</span>
+<p class="text-body-sm font-body-sm text-on-surface">Moving to section 1.1.7: Check Your Understanding - OSPF Features</p>
+</div>
+<div class="agent-line text-on-surface-variant space-y-4">
+<p class="font-body-md text-body-md">I've navigated through section 1.1.5 and 1.1.6, marking progress. Next, I will review 1.1.7 to understand its content before moving on.</p>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-body-sm opacity-80">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+                                Starting the quiz for section 1.1.7.
+                            </div>
+<div class="flex items-center gap-2 text-body-sm opacity-80">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                Answering Question 1: Adjacency database is associated with the neighbor table.
+                            </div>
+</div>
+<p class="font-body-md text-body-md">Reviewing section 1.1.7 confirms it's a "Check Your Understanding" quiz on OSPF features; answered correctly, reinforcing my understanding for progressing through the course.</p>
+</div>
+</div>
+<!-- Action Log: Success States -->
+<div class="space-y-3">
+<div class="flex items-center gap-3 bg-primary/5 p-3 rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<p class="text-body-sm font-body-sm text-primary">Submitting the answer for Question 3.</p>
+</div>
+</div>
+<!-- Task Alert Section -->
+<div class="mt-8 p-5 rounded-2xl bg-surface-container-high border border-outline-variant">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h4 class="text-on-surface font-semibold mb-1">Compute Limit Reached</h4>
+<p class="text-body-sm text-on-surface-variant">Your credits have been used up. Please upgrade your plan for more credits to continue the autonomous execution.</p>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary text-on-primary font-bold rounded-xl active:scale-95 transition-all">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+<!-- Footer Chat Input -->
+<footer class="p-6">
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/5 blur-xl rounded-full opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+<div class="relative bg-surface-container-low border border-outline-variant rounded-2xl p-4 shadow-xl">
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant/50 text-body-md px-0 mb-8" placeholder="Send message to Manus" type="text"/>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[20px]">attachment</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[20px]">monitor_heart</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center transition-all group-focus-within:bg-primary group-focus-within:text-on-primary">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</section>
+<!-- Right Pane: Manus's Computer -->
+<section class="flex-1 bg-background flex flex-col relative overflow-hidden">
+<!-- Header Panel -->
+<div class="h-16 flex items-center justify-between px-6 bg-surface-dim border-b border-outline-variant">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface font-semibold">Manus's Computer</span>
+<div class="flex gap-1 ml-4">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer hover:text-primary">monitor</span>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer hover:text-primary">web_asset</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-label-xs text-outline">
+<span class="material-symbols-outlined text-[14px]">public</span>
+                        Manus is using Browser | Clicking element
+                    </div>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-error transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Virtual Browser Window -->
+<div class="flex-1 p-6 relative">
+<div class="w-full h-full glass-panel rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+<!-- Browser Bar -->
+<div class="h-10 bg-[#1A1A1A] flex items-center px-4 gap-4 border-b border-[#262626]">
+<div class="flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#3c3c3c]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#3c3c3c]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#3c3c3c]"></div>
+</div>
+<div class="flex-1 bg-[#0A0A0A] rounded h-7 flex items-center px-3 border border-[#262626]">
+<span class="material-symbols-outlined text-[14px] text-outline mr-2">lock</span>
+<span class="text-label-md text-on-surface-variant/70 truncate">https://www.netacad.com/launch?id=cisco-ideathon-ccna-enterprise-networking</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline">refresh</span>
+</div>
+<!-- Browser Content Rendering -->
+<div class="flex-1 relative bg-white overflow-hidden group">
+<img alt="Manus Computer Content" class="w-full h-full object-cover object-top opacity-90 grayscale-[0.2]" data-alt="A high-fidelity digital interface screen displaying a complex Cisco networking academy course layout. The interface includes sidebar navigation modules, a central quiz section with multiple-choice questions, and detailed network topology diagrams. The lighting is sterile and high-key, simulating a modern professional learning management system. Subtle blue and green accents highlight progress and active elements in the dark-themed educational environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0DWQiipE8KeqwjgVcmZldWMgcA7r2rz7U6p7ZY3Tlp8vU6hlzwsuKNdKndP8IOvABwH-MI0UCZVYYO2QMUAf02xCn_P7lfhEPJNWxTgBAfzF5ifc53IuZNC1G_UMSVTrME4P2ha6tWJH0tuQ00KVgCVd4_aquTTaGs8vaVdfU2O7ygvKR6Gvq7XyXmpD_KVxEsYpb2FMG_NmZ_3YQH6rVMthYnlwOjpVUEMujg8f48HIKy4zu3yXEbxqWRoG8CEndzz5VAAEiHRc"/>
+<!-- AI Interaction Overlay -->
+<div class="absolute top-1/2 left-2/3 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-primary/20 rounded-full border border-primary animate-ping"></div>
+<div class="absolute top-1/2 left-2/3 pointer-events-none">
+<span class="material-symbols-outlined text-primary text-[32px] drop-shadow-md">touch_app</span>
+</div>
+<!-- Scanline Effect overlay -->
+<div class="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.05)_50%),linear-gradient(90deg,rgba(255,0,0,0.01),rgba(0,255,0,0.01),rgba(0,0,255,0.01))] bg-[length:100%_2px,3px_100%]"></div>
+</div>
+<!-- Remote Playback Controls -->
+<div class="h-12 bg-[#121212] border-t border-[#262626] flex items-center justify-between px-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] cursor-pointer hover:text-primary">skip_previous</span>
+<span class="material-symbols-outlined text-[24px] cursor-pointer hover:text-primary">play_arrow</span>
+<span class="material-symbols-outlined text-[20px] cursor-pointer hover:text-primary">skip_next</span>
+</div>
+<div class="flex-1 max-w-md mx-8 flex items-center gap-3">
+<div class="flex-1 h-1 bg-[#262626] rounded-full relative">
+<div class="absolute left-0 top-0 bottom-0 w-3/4 bg-primary rounded-full"></div>
+<div class="absolute left-[75%] top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg"></div>
+</div>
+<span class="text-label-xs text-primary font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                LIVE
+                            </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-primary">settings</span>
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-primary">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Status -->
+<div class="absolute bottom-6 left-6 right-6">
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error">error</span>
+</div>
+<div>
+<h5 class="text-on-surface font-semibold leading-none mb-1">Systematically complete sections in Module 1</h5>
+<p class="text-label-md text-on-surface-variant">Manus has stopped <span class="text-outline mx-1">ⓘ</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<span class="text-headline-md font-bold text-on-surface">3/5</span>
+<span class="material-symbols-outlined text-[16px] text-outline align-middle ml-2">expand_less</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Micro-interaction for sidebar tabs -->
+<script>
+        document.querySelectorAll('nav > div').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('nav > div').forEach(t => {
+                    t.className = "flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors mx-2 cursor-pointer active:scale-95";
+                });
+                this.className = "flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl mx-2 cursor-pointer active:scale-95 transition-all";
+            });
+        });
+    </script>
+</body></html>

@@ -4,22 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#080a0f",
-        panel: "rgba(18, 22, 30, 0.72)",
-        line: "rgba(255, 255, 255, 0.12)",
-        signal: "#5eead4",
-        amberline: "#f59e0b",
-        rosewire: "#fb7185"
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        card: "var(--card)",
+        "card-foreground": "var(--card-foreground)",
+        muted: "var(--muted)",
+        "muted-foreground": "var(--muted-foreground)",
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        primary: "var(--primary)",
+        "primary-foreground": "var(--primary-foreground)",
+        secondary: "var(--secondary)",
+        "secondary-foreground": "var(--secondary-foreground)",
+        accent: "var(--accent)",
+        "accent-foreground": "var(--accent-foreground)",
+        destructive: "var(--destructive)",
+        teal: "var(--teal)",
+        amber: "var(--amber)",
+        rose: "var(--rose-accent)",
+        success: "var(--success)",
       },
       boxShadow: {
-        glow: "0 0 45px rgba(94, 234, 212, 0.16)"
+        "glow-teal": "var(--shadow-glow-teal)",
+        "glow-amber": "var(--shadow-glow-amber)",
+        "glow-rose": "var(--shadow-glow-rose)",
+        elevated: "var(--shadow-elevated)",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Arial"],
-        mono: ["JetBrains Mono", "Consolas", "ui-monospace", "monospace"]
-      }
-    }
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SF Mono", "monospace"],
+        display: ["Space Grotesk", "Inter", "sans-serif"],
+      },
+      borderRadius: {
+        DEFAULT: "0.75rem",
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
-

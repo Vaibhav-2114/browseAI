@@ -1,3 +1,5 @@
+// Core types for browseAI dashboard, matching backend API schemas.
+
 export type TaskStatus =
   | "queued"
   | "planning"
@@ -7,6 +9,20 @@ export type TaskStatus =
   | "failed"
   | "stopped"
   | "awaiting_confirmation";
+
+export type EventType =
+  | "task_created"
+  | "plan"
+  | "observation"
+  | "action"
+  | "browser"
+  | "memory"
+  | "recovery"
+  | "screenshot"
+  | "reasoning"
+  | "status"
+  | "error"
+  | "result";
 
 export interface TaskRecord {
   id: string;
@@ -24,7 +40,7 @@ export interface TaskRecord {
 export interface TaskEvent {
   id?: number | null;
   task_id: string;
-  type: string;
+  type: EventType | string;
   message: string;
   payload: Record<string, unknown>;
   created_at: string;
@@ -45,3 +61,26 @@ export interface MemoryRecord {
   created_at?: string | null;
 }
 
+export interface CredentialPublic {
+  id: string;
+  name: string;
+  domain: string;
+  username: string | null;
+  has_password: boolean;
+  has_totp: boolean;
+  created_at: string | null;
+}
+
+export interface BrowserProfile {
+  id: string;
+  name: string;
+  path?: string;
+  last_used?: string | null;
+}
+
+export interface SessionsResponse {
+  local_profiles: BrowserProfile[];
+  system_chrome_profiles: BrowserProfile[];
+}
+
+export type View = "control" | "vault" | "sessions" | "memory";
