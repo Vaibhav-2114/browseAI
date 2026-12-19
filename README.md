@@ -1,47 +1,51 @@
-# Vaibhav Browser Agent
+# BrowseAI
 
-Production-oriented local browser AI agent platform built with Python, FastAPI, browser-use, Playwright, React, TailwindCSS, SQLite, Redis, ChromaDB, and Docker.
+**A local-first AI browser agent for completing web tasks through a live Chrome/Chromium session.**
 
-## What It Does
+BrowseAI turns natural-language instructions into browser actions, with a planning agent, live task dashboard, persistent browser profiles, memory, credential vault, and human confirmation controls.
 
-Vaibhav Browser Agent accepts natural language tasks, launches a real Chrome/Chromium browser, observes pages, plans steps, clicks, types, scrolls, uploads/downloads files, reuses persistent sessions, streams logs to a web dashboard, stores useful memory, and recovers from common browser automation failures.
+## Features
 
-## Architecture
+- Natural-language task planning and execution
+- Live Chrome/Chromium automation with Playwright and browser-use
+- React dashboard with task progress and streamed events
+- Persistent browser profiles, cookies, downloads, recordings, and traces
+- SQLite and optional ChromaDB memory
+- Encrypted credential vault
+- Ollama and cloud LLM provider support
+- Safe-mode confirmation for sensitive or irreversible actions
+- Domain allow and block lists
+- Docker and local development workflows
 
-```mermaid
-flowchart TD
-  User[User] --> UI[React Dashboard]
-  UI --> API[FastAPI Backend]
-  API --> Runtime[Task Manager]
-  Runtime --> Planner[Planner Agent]
-  Runtime --> Executor[Task Execution Agent]
-  Executor --> BrowserUse[browser-use]
-  BrowserUse --> Playwright[Playwright]
-  Playwright --> Chrome[Chrome / Chromium]
-  Executor --> Memory[SQLite + ChromaDB]
-  Executor --> Vault[Encrypted Credential Vault]
-  Runtime --> Stream[SSE / WebSocket Logs]
-  Stream --> UI
-  Runtime -. queue .-> Redis[(Redis)]
+## Stack
+
+| Area | Technology |
+| --- | --- |
+| UI | React, Vite, TypeScript, Tailwind CSS |
+| API | Python, FastAPI, Pydantic |
+| Browser | browser-use, Playwright, Chrome/Chromium |
+| Data | SQLite, ChromaDB |
+| Queue | Redis (optional) |
+| LLMs | Ollama, OpenAI, Gemini, Anthropic, DeepSeek |
+| Deployment | Docker, Docker Compose |
+
+## Quick Start
+
+### Prerequisites
+
+- Python 3.12
+- Node.js 20 or later
+- Chromium (installed by the setup scripts)
+- Ollama for local models, or an API key for a supported cloud provider
+
+### Linux and macOS
+
+```bash
+cp .env.example .env
+chmod +x scripts/setup.sh scripts/dev.sh
+./scripts/setup.sh
+./scripts/dev.sh
 ```
-
-## Folder Structure
-
-```text
-backend/     FastAPI app, database, task runtime, Redis queue adapter
-api/         Routes for tasks, streams, memory, vault, sessions, settings
-agents/      Planner, executor, LLM factory, memory, recovery, vision, tools
-browser/     browser-use session factory and Playwright helpers
-memory/      SQLite memory, Chroma vector memory, encrypted vault
-frontend/    React + Tailwind dashboard
-plugins/     Manifest-based plugin architecture
-docker/      Backend/frontend container files and nginx config
-tests/       Unit, API, and workflow tests
-docs/        Architecture, API, security, examples
-scripts/     Windows and Linux setup/dev helpers
-```
-
-## Local Setup
 
 ### Windows PowerShell
 
@@ -51,36 +55,30 @@ Copy-Item .env.example .env
 .\scripts\dev.ps1
 ```
 
-### Linux/macOS
+Open:
 
-```bash
-cp .env.example .env
-chmod +x scripts/setup.sh scripts/dev.sh
-./scripts/setup.sh
-./scripts/dev.sh
-```
+- Dashboard: <http://localhost:5173>
+- API: <http://localhost:8000>
+- API documentation: <http://localhost:8000/docs>
 
-Dashboard: `http://localhost:5173`  
-Backend: `http://localhost:8000`  
-API docs: `http://localhost:8000/docs`
+## Configuration
 
-## Ollama
+Start with `.env.example`, then configure the model provider and browser behavior in `.env`.
+
+### Ollama
 
 ```bash
 ollama serve
 ollama pull llama3.1:8b
 ```
 
-Use the dashboard model selector or set:
-
 ```env
 VAIBHAV_LLM_PROVIDER=ollama
 VAIBHAV_LLM_MODEL=llama3.1:8b
+VAIBHAV_OLLAMA_BASE_URL=http://localhost:11434
 ```
 
-## Cloud Models
-
-Set any provider key in `.env`:
+### Cloud Providers
 
 ```env
 OPENAI_API_KEY=
@@ -90,7 +88,25 @@ DEEPSEEK_API_KEY=
 BROWSER_USE_API_KEY=
 ```
 
-Supported dashboard providers include OpenAI, Gemini, Anthropic, Ollama, DeepSeek, and Browser Use Cloud.
+The dashboard provider selector supports OpenAI, Gemini, Anthropic, Ollama, DeepSeek, and Browser Use Cloud.
+
+### Browser and Safety
+
+```env
+VAIBHAV_BROWSER_HEADLESS=false
+VAIBHAV_SAFE_MODE=true
+VAIBHAV_ALLOWED_DOMAINS=
+VAIBHAV_BLOCKED_DOMAINS=
+VAIBHAV_MAX_STEPS=80
+VAIBHAV_TASK_TIMEOUT_SECONDS=1800
+```
+
+Browser profiles are stored under `data/chrome-profiles/{session_id}` by default. To attach a local Chrome profile, set `VAIBHAV_BROWSER_USE_SYSTEM_CHROME=true` and choose a profile directory, then close existing Chrome windows before starting a task.
+
+```env
+VAIBHAV_BROWSER_USE_SYSTEM_CHROME=true
+VAIBHAV_BROWSER_PROFILE_DIRECTORY=Default
+```
 
 ## Docker
 
@@ -99,45 +115,60 @@ cp .env.example .env
 docker compose up --build
 ```
 
-With Ollama service:
+To include Ollama:
 
 ```bash
 docker compose --profile ollama up --build
 ```
 
-GPU acceleration for Ollama is enabled in `docker-compose.yml` through the NVIDIA device reservation block. Install the NVIDIA Container Toolkit on Linux hosts before using it.
+GPU acceleration for Ollama requires the NVIDIA Container Toolkit on Linux hosts.
 
 ## Example Tasks
 
 ```text
-Read latest AI news and summarize the top five developments.
-Open Amazon and find gaming laptops under 70k. Do not buy anything.
+Search the latest AI agent benchmarks and summarize the top three findings.
+Open Amazon India and find gaming laptops under 70k. Do not buy anything.
 Login to LinkedIn and search for AI internships in India.
-Login to Gmail and search unread emails from Amazon.
-Download the latest PDF report from this website.
-Fill this form automatically, then stop before submitting.
+Search Gmail for unread Amazon emails and summarize order-related messages.
+Download the latest annual report PDF from the target company website.
+Fill this form using the uploaded resume details, then stop before submitting.
 ```
 
-## Browser Sessions
+## Architecture
 
-By default, browser profiles live in `data/chrome-profiles/{session_id}`. This keeps cookies, localStorage, downloads, recordings, and traces local. To use your real Chrome profile:
-
-```env
-VAIBHAV_BROWSER_USE_SYSTEM_CHROME=true
-VAIBHAV_BROWSER_PROFILE_DIRECTORY=Default
+```mermaid
+flowchart TD
+  User[User] --> UI[React Dashboard]
+  UI --> API[FastAPI Backend]
+  API --> Runtime[Task Manager]
+  Runtime --> Planner[Planner Agent]
+  Runtime --> Executor[Execution Agent]
+  Executor --> Browser[browser-use + Playwright]
+  Browser --> Chrome[Chrome / Chromium]
+  Executor --> Memory[SQLite + ChromaDB]
+  Executor --> Vault[Encrypted Credential Vault]
+  Runtime --> Events[Live Events]
+  Events --> UI
+  Runtime -. optional .-> Redis[(Redis)]
 ```
 
-Close existing Chrome windows before launching a real profile to avoid profile locks.
+## Folder Structure
 
-## Security
+```text
+backend/     FastAPI application, database, task runtime, and event bus
+api/         HTTP, streaming, memory, vault, sessions, and settings routes
+agents/      Planner, executor, LLM, memory, recovery, vision, and tools
+browser/     Browser session, Playwright, security, and recording helpers
+memory/      SQLite memory, vector store, and encrypted credential vault
+frontend/    React dashboard
+plugins/     Manifest-based plugin loader
+docker/      Backend and frontend container configuration
+tests/       API, database, planner, security, and settings tests
+docs/        Architecture, API, security, and example documentation
+scripts/     Local setup and development helpers
+```
 
-- Credentials are encrypted with Fernet.
-- The vault never returns plaintext secrets through the API.
-- Safe mode asks before payment, purchase, booking, account deletion, or final submission.
-- Domain allow/block lists can restrict navigation.
-- CAPTCHA solving remains human-in-the-loop in the visible browser.
-
-## Development Commands
+## Development
 
 ```bash
 python -m uvicorn backend.main:app --reload
@@ -146,10 +177,17 @@ pytest
 ruff check .
 ```
 
+## Security
+
+- Credentials are stored with Fernet encryption and key metadata only is exposed through the API.
+- If `VAIBHAV_VAULT_KEY` is unset locally, a development key is generated under `data/`.
+- Safe mode requires confirmation before purchases, payments, bookings, deletion, transfers, or final submissions.
+- Domain allow and block lists restrict navigation.
+- CAPTCHAs and two-factor authentication remain human-in-the-loop.
+
 ## Documentation
 
-- `docs/architecture.md`
-- `docs/api.md`
-- `docs/security.md`
-- `docs/examples.md`
-
+- [Architecture](docs/architecture.md)
+- [API](docs/api.md)
+- [Security](docs/security.md)
+- [Examples](docs/examples.md)
